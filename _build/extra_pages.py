@@ -335,7 +335,7 @@ def area_page(b, a, services):
 <section class="section" aria-label="About the clinic">
   <div class="wrap t-grid">
     <article class="prose reveal">
-<h2>Your local aesthetics clinic</h2>
+<h2>Your local beauty salon and aesthetics clinic</h2>
 {a['intro']}
 {a['travel']}
 <h2>Popular treatments</h2>

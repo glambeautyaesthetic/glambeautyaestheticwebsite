@@ -26,10 +26,11 @@ TIKTOK = "https://www.tiktok.com/@glam_beauty__aesthetics"
 ADDRESS_LINES = ["28 Barking Road, Canning Town", "London E16 1EQ"]
 STREET, POSTCODE = "28 Barking Road, Canning Town", "E16 1EQ"
 MAPS = "https://www.google.com/maps/search/?api=1&query=28+Barking+Road+Canning+Town+London+E16+1EQ"
-ASSET_V = "41"
+ASSET_V = "42"
 # Vercel Web Analytics (turn on in the Vercel dashboard: Project > Analytics > Enable)
 VERCEL_ANALYTICS = '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>\n<script defer src="/_vercel/insights/script.js"></script>\n'
 import extra_pages
+import salon_page
 REVIEWS = json.loads((Path(__file__).resolve().parent / "reviews.json").read_text(encoding="utf-8"))
 STARS = '<span class="stars" aria-hidden="true">★★★★★</span>'
 WHATSAPP = "https://wa.me/447988347194?text=Hi%2C%20I%27d%20like%20to%20ask%20about%20a%20treatment"
@@ -443,7 +444,7 @@ def footer():
     <div class="footer-grid">
       <div>
         <a class="brand" href="/" style="margin-bottom:16px"><span class="brand-glam">Glam</span><span class="brand-sub">Beauty Aesthetics</span></a>
-        <p style="margin:0;max-width:32ch">Aesthetics clinic in London for anti-wrinkle, fillers, skin boosters, thread lifts and bridal makeup.</p>
+        <p style="margin:0;max-width:32ch">Beauty salon and aesthetics clinic in Canning Town, London, for anti-wrinkle, fillers, skin boosters, facials, thread lifts and bridal makeup.</p>
       </div>
       <div>
         <h2>Treatments</h2>
@@ -455,6 +456,7 @@ def footer():
         <h2>Clinic</h2>
         <ul>
           <li><a href="/#treatments">Full price list</a></li>
+          <li><a href="/beauty-salon-canning-town/">Beauty salon</a></li>
           <li><a href="/#about">About</a></li>
           <li><a href="/#results">Results</a></li>
           <li><a href="/#faq">FAQs</a></li>
@@ -1063,7 +1065,7 @@ def privacy_page():
 
 def sitemap():
     today = date.today().isoformat()
-    urls = [f"{SITE}/"] + [f"{SITE}/{t['slug']}/" for t in TREATMENTS] + extra_pages.all_urls(sys.modules[__name__]) + [f"{SITE}/privacy-policy/"]
+    urls = [f"{SITE}/"] + [f"{SITE}/{t['slug']}/" for t in TREATMENTS] + extra_pages.all_urls(sys.modules[__name__]) + [salon_page.url(sys.modules[__name__])] + [f"{SITE}/privacy-policy/"]
     body = "\n".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{today}</lastmod>\n  </url>" for u in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n'
 
@@ -1083,6 +1085,7 @@ def main():
     out.write_text(privacy_page(), encoding="utf-8")
     print("wrote", out.relative_to(ROOT))
     extra_pages.write_all(sys.modules[__name__], services)
+    salon_page.write(sys.modules[__name__], services)
     import chat_kb
     kb = chat_kb.build_kb(sys.modules[__name__], services, (ROOT / "index.html").read_text(encoding="utf-8"))
     (ROOT / "assets" / "chat-kb.json").write_text(json.dumps(kb, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

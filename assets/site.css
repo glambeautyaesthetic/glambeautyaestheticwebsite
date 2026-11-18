@@ -1000,3 +1000,9 @@ a.rv-tag:hover{background:rgba(63,77,57,.07)}
 .footer-areas{font-size:13px;line-height:1.6}
 .footer .footer-areas a{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:860px){.guide-grid .t-card{order:0}}
+/* Beauty salon page photos */
+.salon-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.salon-ph{margin:0}
+.salon-ph img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius)}
+.salon-ph figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+@media (max-width:860px){.salon-photos{grid-template-columns:1fr 1fr}.salon-ph:first-child{grid-column:1/-1}.salon-ph:first-child img{aspect-ratio:16/10}}
