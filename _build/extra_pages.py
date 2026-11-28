@@ -1,4 +1,4 @@
-"""Area pages (Stratford, East Ham, Plaistow, Beckton) and the Guides section.
+"""Area pages (Stratford, Leyton, Walthamstow, Wanstead) and the Guides section.
 
 Called from build.py. Wording rule for the website: no words starting with "ov" or "ne"
 unless they are part of a treatment name, no emojis, and never the word "Botox".
@@ -176,93 +176,95 @@ def business_ld(b, area=None):
                     "postalCode": b.POSTCODE, "addressCountry": "GB"},
     }
     if area:
-        biz["areaServed"] = [{"@type": "Place", "name": f"{area}, London"}, {"@type": "Place", "name": "Canning Town, London"}]
+        biz["areaServed"] = [{"@type": "Place", "name": f"{area}, London"}, {"@type": "Place", "name": "Leytonstone, London"}]
     return biz
 
 
 # ---------------------------------------------------------------- area pages
+FROM_STATION_HR = "<li><span><strong>From the station:</strong> the clinic is at 528 High Road Leytonstone, E11 3EE, a couple of minutes' walk from Leytonstone High Road station and around 10 minutes' walk from Leytonstone station.</span></li>"
+
 AREAS = [
   {
     "slug": "aesthetics-clinic-stratford", "place": "Stratford", "postcode": "E15",
     "title": "Stratford Aesthetics Clinic, E15 | Glam Beauty Aesthetics",
-    "description": "Aesthetics clinic two stops from Stratford on the Jubilee line. Lip filler, anti-wrinkle, skin boosters and facials. Free consultation, open 7 days.",
-    "sub": "Two stops from Stratford on the Jubilee line. Natural-looking lip filler, anti-wrinkle injections and skin boosters, with a free consultation first.",
-    "fact": ("2 stops", "Jubilee line from Stratford"),
-    "intro": "<p>If you live or work around Stratford, Westfield or the Olympic Park, Glam Beauty Aesthetics is a quick trip down the line in Canning Town. It's a calm, private clinic, so you can talk through what you'd like without feeling rushed, and every treatment is planned around your own features.</p>",
+    "description": "Aesthetics clinic two stops from Stratford on the Central line, in Leytonstone. Lip filler, anti-wrinkle, skin boosters and facials. Free consultation.",
+    "sub": "Two stops from Stratford on the Central line. Natural-looking lip filler, anti-wrinkle injections and skin boosters, with a free consultation first.",
+    "fact": ("2 stops", "Central line from Stratford"),
+    "intro": "<p>If you live or work around Stratford, Westfield or the Olympic Park, Glam Beauty Aesthetics is a quick trip up the Central line in Leytonstone. It's a calm, private clinic, so you can talk through what you'd like without feeling rushed, and every treatment is planned around your own features.</p>",
     "travel": """<h2>Getting here from Stratford</h2>
 <ul>
-<li><span><strong>Jubilee line:</strong> two stops from Stratford to Canning Town, via West Ham.</span></li>
-<li><span><strong>DLR:</strong> trains from Stratford also stop at Canning Town.</span></li>
-<li><span><strong>From the station:</strong> the clinic is at 28 Barking Road, E16 1EQ, a short walk from Canning Town station.</span></li>
+<li><span><strong>Central line:</strong> two stops from Stratford to Leytonstone, via Leyton.</span></li>
+""" + FROM_STATION_HR + """
 </ul>""",
     "popular": "<p>Clients from Stratford most often book lip filler, anti-wrinkle injections and skin boosters. Many also pop in for a Korean glass facial or a vitamin B12 injection on the way home from work.</p>",
     "services": ["lip05", "aw1", "pn", "kgf", "fl1", "b12"],
     "treatments": ["lip-filler-london", "anti-wrinkle-injections-london", "skin-boosters-london", "dermal-fillers-london", "microneedling-london", "tear-trough-filler-london"],
     "reviews": ["saira", "ana", "leila"],
     "faqs": [
-      ("How do I get to Glam Beauty Aesthetics from Stratford?", "Take the Jubilee line two stops to Canning Town, or the DLR, which also stops at Canning Town. The clinic is at 28 Barking Road, E16 1EQ, a short walk from the station."),
+      ("How do I get to Glam Beauty Aesthetics from Stratford?", "Take the Central line two stops to Leytonstone. The clinic is at 528 High Road Leytonstone, E11 3EE, around 10 minutes' walk from Leytonstone station and a couple of minutes from Leytonstone High Road station."),
     ],
   },
   {
-    "slug": "aesthetics-clinic-east-ham", "place": "East Ham", "postcode": "E6",
-    "title": "East Ham Aesthetics Clinic, E6 | Glam Beauty Aesthetics",
-    "description": "Aesthetics clinic straight along Barking Road from East Ham. Lip filler, anti-wrinkle, skin boosters and fat dissolving. Free consultation, open 7 days.",
-    "sub": "Straight along Barking Road from East Ham. Natural-looking results from a Level 4 qualified practitioner, with a free consultation first.",
-    "fact": ("1 road", "Barking Road from East Ham"),
-    "intro": "<p>Barking Road runs all the way from East Ham to our clinic in Canning Town, so it's an easy trip whether you come by bus, car or tube. Every appointment starts with a proper conversation about what you'd like, and treatments are planned to keep you looking like yourself.</p>",
-    "travel": """<h2>Getting here from East Ham</h2>
+    "slug": "aesthetics-clinic-leyton", "place": "Leyton", "postcode": "E10",
+    "title": "Leyton Aesthetics Clinic, E10 | Glam Beauty Aesthetics",
+    "description": "Aesthetics clinic one stop from Leyton, in Leytonstone. Lip filler, anti-wrinkle, skin boosters and fat dissolving. Free consultation, open 7 days.",
+    "sub": "One stop from Leyton on the Central line or the Suffragette line. Natural-looking results from a Level 4 qualified practitioner, with a free consultation first.",
+    "fact": ("1 stop", "Central line or Suffragette line"),
+    "intro": "<p>Our clinic on High Road Leytonstone is a short hop from Leyton, whether you take the tube, the Suffragette line or the bus. Every appointment starts with a proper conversation about what you'd like, and treatments are planned to keep you looking like yourself.</p>",
+    "travel": """<h2>Getting here from Leyton</h2>
 <ul>
-<li><span><strong>By road:</strong> come straight along Barking Road towards Canning Town. The clinic is at number 28, E16 1EQ.</span></li>
-<li><span><strong>By tube:</strong> take the District or Hammersmith &amp; City line from East Ham to West Ham, then the Jubilee line one stop to Canning Town.</span></li>
-<li><span><strong>From the station:</strong> the clinic is a short walk from Canning Town station.</span></li>
+<li><span><strong>Central line:</strong> one stop from Leyton to Leytonstone.</span></li>
+<li><span><strong>Suffragette line:</strong> one stop from Leyton Midland Road to Leytonstone High Road.</span></li>
+""" + FROM_STATION_HR + """
 </ul>""",
-    "popular": "<p>Popular choices for clients from East Ham include anti-wrinkle injections, lip filler, fat dissolving and polynucleotide skin boosters. If you're not sure where to start, the free consultation is the best first step.</p>",
+    "popular": "<p>Popular choices for clients from Leyton include anti-wrinkle injections, lip filler, fat dissolving and polynucleotide skin boosters. If you're not sure where to start, the free consultation is the best first step.</p>",
     "services": ["aw2", "lip05", "fd1", "pn", "tt", "glu"],
     "treatments": ["anti-wrinkle-injections-london", "lip-filler-london", "fat-dissolving-london", "skin-boosters-london", "pdo-thread-lift-london", "dermal-fillers-london"],
     "reviews": ["sally", "zara", "hasan"],
     "faqs": [
-      ("How do I get to Glam Beauty Aesthetics from East Ham?", "Barking Road runs from East Ham to Canning Town, and the clinic is at 28 Barking Road, E16 1EQ. By tube, take the District or Hammersmith &amp; City line to West Ham, then the Jubilee line one stop to Canning Town."),
+      ("How do I get to Glam Beauty Aesthetics from Leyton?", "Take the Central line one stop from Leyton to Leytonstone, or the Suffragette line one stop from Leyton Midland Road to Leytonstone High Road. The clinic is at 528 High Road Leytonstone, E11 3EE."),
     ],
   },
   {
-    "slug": "aesthetics-clinic-plaistow", "place": "Plaistow", "postcode": "E13",
-    "title": "Plaistow Aesthetics Clinic, E13 | Glam Beauty Aesthetics",
-    "description": "Aesthetics clinic a short trip from Plaistow along Barking Road. Lip filler, anti-wrinkle, skin boosters and microneedling. Free consultation, open 7 days.",
-    "sub": "A short trip from Plaistow along Barking Road. Personalised treatments from a Level 4 qualified practitioner, with a free consultation first.",
-    "fact": ("2 stops", "From Plaistow station"),
-    "intro": "<p>Barking Road runs through Plaistow on its way to Canning Town, so our clinic is only a few minutes away. Whether you'd like softer lines, fuller lips or brighter skin, we'll talk it through with you first and only suggest what suits your face.</p>",
-    "travel": """<h2>Getting here from Plaistow</h2>
+    "slug": "aesthetics-clinic-walthamstow", "place": "Walthamstow", "postcode": "E17",
+    "title": "Walthamstow Aesthetics Clinic, E17 | Glam Beauty Aesthetics",
+    "description": "Aesthetics clinic in Leytonstone, two stops from Walthamstow on the Suffragette line. Lip filler, anti-wrinkle and skin boosters. Free consultation.",
+    "sub": "Two stops from Walthamstow on the Suffragette line. Personalised treatments from a Level 4 qualified practitioner, with a free consultation first.",
+    "fact": ("2 stops", "Suffragette line from Walthamstow"),
+    "intro": "<p>The Suffragette line runs from Walthamstow to Leytonstone High Road, a couple of minutes from our door, so the clinic is an easy trip from E17. Whether you'd like softer lines, fuller lips or brighter skin, we'll talk it through with you first and only suggest what suits your face.</p>",
+    "travel": """<h2>Getting here from Walthamstow</h2>
 <ul>
-<li><span><strong>By road:</strong> head west along Barking Road towards Canning Town. The clinic is at number 28, E16 1EQ.</span></li>
-<li><span><strong>By tube:</strong> take the District or Hammersmith &amp; City line one stop from Plaistow to West Ham, then the Jubilee line one stop to Canning Town.</span></li>
-<li><span><strong>From the station:</strong> the clinic is a short walk from Canning Town station.</span></li>
+<li><span><strong>Suffragette line:</strong> two stops from Walthamstow Queen's Road to Leytonstone High Road, via Leyton Midland Road.</span></li>
+<li><span><strong>From Walthamstow Central:</strong> Walthamstow Queen's Road station is a short walk away.</span></li>
+""" + FROM_STATION_HR + """
 </ul>""",
-    "popular": "<p>Clients from Plaistow often book skin treatments such as microneedling, dermaplaning and the Korean glass facial, as well as lip filler and anti-wrinkle injections.</p>",
+    "popular": "<p>Clients from Walthamstow often book skin treatments such as microneedling, dermaplaning and the Korean glass facial, as well as lip filler and anti-wrinkle injections.</p>",
     "services": ["mv", "kgf", "derm", "lip05", "aw1", "exo"],
     "treatments": ["microneedling-london", "skin-boosters-london", "lip-filler-london", "anti-wrinkle-injections-london", "tear-trough-filler-london", "bridal-hair-makeup-london"],
     "reviews": ["patricia", "osadiawa", "leila"],
     "faqs": [
-      ("How do I get to Glam Beauty Aesthetics from Plaistow?", "Barking Road runs through Plaistow to Canning Town, and the clinic is at 28 Barking Road, E16 1EQ. By tube, take the District or Hammersmith &amp; City line one stop to West Ham, then the Jubilee line one stop to Canning Town."),
+      ("How do I get to Glam Beauty Aesthetics from Walthamstow?", "Take the Suffragette line two stops from Walthamstow Queen's Road to Leytonstone High Road. The clinic is at 528 High Road Leytonstone, E11 3EE, a couple of minutes' walk from the station."),
     ],
   },
   {
-    "slug": "aesthetics-clinic-beckton", "place": "Beckton", "postcode": "E6",
-    "title": "Beckton Aesthetics Clinic, E6 | Glam Beauty Aesthetics",
-    "description": "Aesthetics clinic direct from Beckton on the DLR, no change. Lip filler, anti-wrinkle, skin boosters and thread lifts. Free consultation, open 7 days.",
-    "sub": "Direct from Beckton on the DLR, with no change. Natural-looking treatments planned around your features, with a free consultation first.",
-    "fact": ("Direct", "DLR from Beckton, no change"),
-    "intro": "<p>The DLR runs straight from Beckton to Canning Town, so our clinic is easy to reach from Beckton and across the Royal Docks. You'll get time to ask questions, a clear plan and honest advice about what will suit you.</p>",
-    "travel": """<h2>Getting here from Beckton</h2>
+    "slug": "aesthetics-clinic-wanstead", "place": "Wanstead", "postcode": "E11",
+    "title": "Wanstead Aesthetics Clinic, E11 | Glam Beauty Aesthetics",
+    "description": "Aesthetics clinic one stop from Wanstead, in Leytonstone. Lip filler, anti-wrinkle, skin boosters and thread lifts. Free consultation, open 7 days.",
+    "sub": "One stop from Wanstead on the Central line. Natural-looking treatments planned around your features, with a free consultation first.",
+    "fact": ("1 stop", "Central line from Wanstead"),
+    "intro": "<p>Our clinic in Leytonstone is just one stop from Wanstead, so it's easy to fit an appointment into your day. You'll get time to ask questions, a clear plan and honest advice about what will suit you.</p>",
+    "travel": """<h2>Getting here from Wanstead</h2>
 <ul>
-<li><span><strong>DLR:</strong> take the DLR from Beckton towards Canning Town. It's direct, with stops including Royal Albert, Prince Regent and Custom House on the way.</span></li>
-<li><span><strong>From the station:</strong> the clinic is at 28 Barking Road, E16 1EQ, a short walk from Canning Town station.</span></li>
+<li><span><strong>Central line:</strong> one stop from Wanstead to Leytonstone.</span></li>
+<li><span><strong>Suffragette line:</strong> one stop from Wanstead Park to Leytonstone High Road.</span></li>
+""" + FROM_STATION_HR + """
 </ul>""",
-    "popular": "<p>Clients from Beckton and the Royal Docks often choose skin boosters, PDO thread lifts, lip filler and anti-wrinkle injections. Bridal hair and makeup is also popular for weddings across East London.</p>",
+    "popular": "<p>Clients from Wanstead often choose skin boosters, PDO thread lifts, lip filler and anti-wrinkle injections. Bridal hair and makeup is also popular for weddings across East London.</p>",
     "services": ["pn", "rad", "pdo1", "lip05", "aw3", "bridal"],
     "treatments": ["skin-boosters-london", "pdo-thread-lift-london", "lip-filler-london", "anti-wrinkle-injections-london", "dermal-fillers-london", "bridal-hair-makeup-london"],
     "reviews": ["toni", "vahideh", "yushrah"],
     "faqs": [
-      ("How do I get to Glam Beauty Aesthetics from Beckton?", "Take the DLR from Beckton to Canning Town. It's direct, with no change. The clinic is at 28 Barking Road, E16 1EQ, a short walk from Canning Town station."),
+      ("How do I get to Glam Beauty Aesthetics from Wanstead?", "Take the Central line one stop from Wanstead to Leytonstone, or the Suffragette line one stop from Wanstead Park to Leytonstone High Road. The clinic is at 528 High Road Leytonstone, E11 3EE."),
     ],
   },
 ]
@@ -407,7 +409,7 @@ GUIDES = [
       "Hyaluronic acid filler can be dissolved if you ever change your mind.",
     ],
     "body": """<h2>The short answer</h2>
-<p>Most people find their lip filler lasts around <strong>6 to 12 months</strong>. Lip filler is a hyaluronic acid gel, a substance found naturally in your skin, and your body gradually breaks it down over time. That's why results fade softly rather than disappearing all at once.</p>
+<p>Most people find their lip filler lasts around <strong>6 to 12 months</strong>. Lip filler is a hyaluronic acid gel, a substance found naturally in your skin, and your body gradually breaks it down with time. That's why results fade softly rather than disappearing all at once.</p>
 <h2>What affects how long it lasts</h2>
 <ul>
 <li><span><strong>The product:</strong> some fillers are softer and more flexible, others are firmer. Your practitioner chooses one to suit the look you want.</span></li>
@@ -464,7 +466,7 @@ GUIDES = [
 </ul>
 <p>You'll get aftercare advice before you leave, and you can contact us any time with questions.</p>
 <h2>When to contact us straight away</h2>
-<p>Contact the clinic straight away, or seek urgent medical help, if you notice pain that is getting worse rather than better, skin that turns pale, white, blue or dusky, or any changes to your vision. These are rare, but they need to be checked quickly.</p>""",
+<p>Contact the clinic straight away, or seek urgent medical help, if you notice pain that is getting worse rather than better, skin that turns pale, white, blue or dusky, or any changes to your vision. These are rare, but they should be checked quickly.</p>""",
     "faqs": [
       ("How long does lip filler swelling last?", "Swelling is usually most noticeable for the first 1 to 2 days and mostly settles within about a week. The final result shows at around two weeks."),
       ("Is it normal for lips to look lumpy after filler?", "Some firmness or unevenness in the first few days is common while swelling settles. If you're worried, contact the clinic and we'll check."),
@@ -534,9 +536,9 @@ GUIDES = [
 </ul>
 <h2>Skin boosters</h2>
 <ul>
-<li><span><strong>Best for:</strong> dull or dehydrated skin, fine lines, crepey texture, dark circles and an overall lack of glow.</span></li>
+<li><span><strong>Best for:</strong> dull or dehydrated skin, fine lines, crepey texture, dark circles and a general lack of glow.</span></li>
 <li><span><strong>How they work:</strong> they are spread across the skin to hydrate it and support your own collagen.</span></li>
-<li><span><strong>Results:</strong> build gradually, usually over a course of treatments.</span></li>
+<li><span><strong>Results:</strong> build gradually, usually across a course of treatments.</span></li>
 <li><span><strong>Options:</strong> polynucleotides (£125), exosomes (£125) and Radiesse (£325), which supports collagen for firmer skin.</span></li>
 </ul>
 <h2>Which one suits you?</h2>
@@ -673,8 +675,8 @@ def guides_index(b, services):
 <section class="section" aria-labelledby="areas-title" style="padding-top:0">
   <div class="wrap">
     <span class="eyebrow">Visit us</span>
-    <h2 class="h2" id="areas-title" style="margin-bottom:18px">Canning Town, <em>E16.</em></h2>
-    <p class="lede" style="max-width:60ch">We're at 28 Barking Road, a short walk from Canning Town station, and easy to reach from <a href="/aesthetics-clinic-stratford/">Stratford</a>, <a href="/aesthetics-clinic-east-ham/">East Ham</a>, <a href="/aesthetics-clinic-plaistow/">Plaistow</a> and <a href="/aesthetics-clinic-beckton/">Beckton</a>.</p>
+    <h2 class="h2" id="areas-title" style="margin-bottom:18px">Leytonstone, <em>E11.</em></h2>
+    <p class="lede" style="max-width:60ch">We're at 528 High Road Leytonstone, a couple of minutes from Leytonstone High Road station, and easy to reach from <a href="/aesthetics-clinic-stratford/">Stratford</a>, <a href="/aesthetics-clinic-leyton/">Leyton</a>, <a href="/aesthetics-clinic-walthamstow/">Walthamstow</a> and <a href="/aesthetics-clinic-wanstead/">Wanstead</a>.</p>
   </div>
 </section>
 

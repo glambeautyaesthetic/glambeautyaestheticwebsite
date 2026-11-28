@@ -5,9 +5,9 @@ no emojis, and never the word "Botox".
 """
 import extra_pages as x
 
-SLUG = "beauty-salon-canning-town"
-TITLE = "Beauty Salon in Canning Town, E16 | Glam Beauty Aesthetics"
-DESC = ("Beauty salon in Canning Town for facials, dermaplaning, peels, makeup, bridal hair "
+SLUG = "beauty-salon-leytonstone"
+TITLE = "Beauty Salon in Leytonstone, E11 | Glam Beauty Aesthetics"
+DESC = ("Beauty salon in Leytonstone for facials, dermaplaning, peels, makeup, bridal hair "
         "and vitamin injections. Free consultation, open 7 days.")
 
 SERVICES = ["kgf", "derm", "mv", "lipb", "gm", "hm", "bridal", "b12", "glu"]
@@ -23,15 +23,15 @@ FAQS = [
      "Korean glass facials, dermaplaning, microneedling, peels, lip boosters, glam makeup, hair and makeup, "
      "bridal hair and makeup, and vitamin B12 and glutathione injections."),
     ("Where is the salon?",
-     "We're at 28 Barking Road, Canning Town, London E16 1EQ, a short walk from Canning Town station on the "
-     "Jubilee line and DLR."),
+     "We're at 528 High Road Leytonstone, London E11 3EE, a couple of minutes' walk from Leytonstone High Road "
+     "station (Suffragette line) and around 10 minutes' walk from Leytonstone station (Central line)."),
     ("Do you do bridal hair and makeup?",
      "Yes. Bridal hair and makeup starts from £228, and you can book glam makeup or hair and makeup for "
      "parties and events too."),
 ] + x.AREA_SHARED_FAQS
 
 PHOTOS = [
-    ("treatment-room", 1600, "Treatment room at Glam Beauty Aesthetics beauty salon in Canning Town", "Treatment room"),
+    ("treatment-room", 1600, "Treatment room at Glam Beauty Aesthetics beauty salon", "Treatment room"),
     ("hair-makeup-suite", 1318, "Hair and makeup suite at Glam Beauty Aesthetics", "Hair &amp; makeup suite"),
     ("treatment-room-wide", 1345, "Private treatment room at Glam Beauty Aesthetics", "Private treatment room"),
 ]
@@ -50,8 +50,8 @@ def photos():
 def page(b, services):
     url = f"{b.SITE}/{SLUG}/"
     crumb_items = [("Home", "/"), ("Beauty salon", None)]
-    biz = x.business_ld(b, "Canning Town")
-    biz["description"] = ("Beauty salon and aesthetics clinic in Canning Town, London, offering facials, dermaplaning, "
+    biz = x.business_ld(b, "Leytonstone")
+    biz["description"] = ("Beauty salon and aesthetics clinic in Leytonstone, London, offering facials, dermaplaning, "
                           "peels, makeup, bridal hair and makeup, vitamin injections and aesthetic treatments.")
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": url, "url": url, "name": TITLE, "description": DESC,
@@ -73,9 +73,9 @@ def page(b, services):
     <i style="--d:.4;--s:64px;left:-2%;top:82%" class="hide-sm"></i>
   </div>
   <div class="wrap">
-    <span class="eyebrow rise">Canning Town · E16</span>
-    <h1 id="page-title" class="hero-display"><span class="line"><span>Beauty salon</span></span> <em class="line"><span>in Canning Town.</span></em></h1>
-    <p class="hero-sub rise">Facials, dermaplaning, makeup and bridal hair, alongside advanced aesthetic treatments. One calm, private salon on Barking Road, open seven days.</p>
+    <span class="eyebrow rise">Leytonstone · E11</span>
+    <h1 id="page-title" class="hero-display"><span class="line"><span>Beauty salon</span></span> <em class="line"><span>in Leytonstone.</span></em></h1>
+    <p class="hero-sub rise">Facials, dermaplaning, makeup and bridal hair, alongside advanced aesthetic treatments. One calm, private salon on High Road Leytonstone, open seven days.</p>
     <div class="hero-ctas rise">
       <a class="btn btn-primary js-book" data-cta="{s}-hero" data-magnetic href="{b.BOOK}">Book an appointment {b.ARROW}</a>
       <a class="btn btn-consult" href="#contact" data-consult="{s}-hero"><span class="star" aria-hidden="true">✦</span> Free consultation</a>
@@ -99,7 +99,7 @@ def page(b, services):
   <div class="wrap t-grid">
     <article class="prose reveal">
 <h2>Your local beauty salon</h2>
-<p>Glam Beauty Aesthetics is a beauty salon and aesthetics clinic at 28 Barking Road, Canning Town. Whether you'd like a glowing facial before a night out, flawless makeup for an event or your full bridal look, you'll be looked after in a calm, private space by a practitioner with more than 20 years' experience in the beauty industry.</p>
+<p>Glam Beauty Aesthetics is a beauty salon and aesthetics clinic at 528 High Road Leytonstone. Whether you'd like a glowing facial before a night out, flawless makeup for an event or your full bridal look, you'll be looked after in a calm, private space by a practitioner with more than 20 years' experience in the beauty industry.</p>
 <h2>Salon treatments</h2>
 <ul>
 <li><span><strong>Facials and skin:</strong> Korean glass facial (£50), dermaplaning (£59), multi-vitamin microneedling (£120) and the Cosmelan peel (£553).</span></li>
@@ -110,7 +110,7 @@ def page(b, services):
 <h2>Aesthetic treatments too</h2>
 <p>Alongside salon treatments, we offer <a href="/anti-wrinkle-injections-london/">anti-wrinkle injections</a>, <a href="/lip-filler-london/">lip filler</a>, <a href="/dermal-fillers-london/">dermal fillers</a>, <a href="/skin-boosters-london/">skin boosters</a> and <a href="/pdo-thread-lift-london/">PDO thread lifts</a>, carried out by a Level 4 qualified practitioner working together with a qualified nurse.</p>
 <h2>Finding us</h2>
-<p>We're a short walk from Canning Town station on the Jubilee line and DLR, and easy to reach from <a href="/aesthetics-clinic-stratford/">Stratford</a>, <a href="/aesthetics-clinic-east-ham/">East Ham</a>, <a href="/aesthetics-clinic-plaistow/">Plaistow</a> and <a href="/aesthetics-clinic-beckton/">Beckton</a>.</p>
+<p>We're a couple of minutes' walk from Leytonstone High Road station on the Suffragette line and around 10 minutes from Leytonstone station on the Central line, and easy to reach from <a href="/aesthetics-clinic-stratford/">Stratford</a>, <a href="/aesthetics-clinic-leyton/">Leyton</a>, <a href="/aesthetics-clinic-walthamstow/">Walthamstow</a> and <a href="/aesthetics-clinic-wanstead/">Wanstead</a>.</p>
 {x.AREA_WHY}
       <p style="margin-top:28px"><a class="btn btn-primary js-book" data-cta="{s}-body" href="{b.BOOK}" style="color:#fff">Book an appointment {b.ARROW}</a></p>
     </article>

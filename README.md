@@ -1,6 +1,6 @@
 # Glam Beauty Aesthetics website
 
-Static website for Glam Beauty Aesthetics, an aesthetics clinic at 28 Barking Road, Canning Town, London E16 1EQ.
+Static website for Glam Beauty Aesthetics, an aesthetics clinic at 528 High Road Leytonstone, London E11 3EE.
 
 ## Deploying on Vercel
 Import this repository in Vercel with **Framework preset: Other**, no build command, and the output directory left as the project root. `vercel.json` sets clean addresses and caching. `.vercelignore` keeps `_build/` and this README off the live site.

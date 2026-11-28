@@ -23,10 +23,10 @@ EMAIL = "shania0712@googlemail.com"
 INSTAGRAM = "https://www.instagram.com/glam_beauty__aesthetics/"
 FACEBOOK = "https://www.facebook.com/profile.php?id=61596324786832"
 TIKTOK = "https://www.tiktok.com/@glam_beauty__aesthetics"
-ADDRESS_LINES = ["28 Barking Road, Canning Town", "London E16 1EQ"]
-STREET, POSTCODE = "28 Barking Road, Canning Town", "E16 1EQ"
-MAPS = "https://www.google.com/maps/search/?api=1&query=28+Barking+Road+Canning+Town+London+E16+1EQ"
-ASSET_V = "42"
+ADDRESS_LINES = ["528 High Road Leytonstone", "London E11 3EE"]
+STREET, POSTCODE = "528 High Road Leytonstone", "E11 3EE"
+MAPS = "https://www.google.com/maps/search/?api=1&query=528+High+Road+Leytonstone+London+E11+3EE"
+ASSET_V = "43"
 # Vercel Web Analytics (turn on in the Vercel dashboard: Project > Analytics > Enable)
 VERCEL_ANALYTICS = '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>\n<script defer src="/_vercel/insights/script.js"></script>\n'
 import extra_pages
@@ -444,7 +444,7 @@ def footer():
     <div class="footer-grid">
       <div>
         <a class="brand" href="/" style="margin-bottom:16px"><span class="brand-glam">Glam</span><span class="brand-sub">Beauty Aesthetics</span></a>
-        <p style="margin:0;max-width:32ch">Beauty salon and aesthetics clinic in Canning Town, London, for anti-wrinkle, fillers, skin boosters, facials, thread lifts and bridal makeup.</p>
+        <p style="margin:0;max-width:32ch">Beauty salon and aesthetics clinic in Leytonstone, London, for anti-wrinkle, fillers, skin boosters, facials, thread lifts and bridal makeup.</p>
       </div>
       <div>
         <h2>Treatments</h2>
@@ -456,7 +456,7 @@ def footer():
         <h2>Clinic</h2>
         <ul>
           <li><a href="/#treatments">Full price list</a></li>
-          <li><a href="/beauty-salon-canning-town/">Beauty salon</a></li>
+          <li><a href="/beauty-salon-leytonstone/">Beauty salon</a></li>
           <li><a href="/#about">About</a></li>
           <li><a href="/#results">Results</a></li>
           <li><a href="/#faq">FAQs</a></li>
@@ -469,7 +469,7 @@ def footer():
         <h2>Contact</h2>
         <ul>
           <li>{', '.join(ADDRESS_LINES)}</li>
-          <li class="footer-areas">Close to <a href="/aesthetics-clinic-stratford/">Stratford</a>, <a href="/aesthetics-clinic-east-ham/">East Ham</a>, <a href="/aesthetics-clinic-plaistow/">Plaistow</a> and <a href="/aesthetics-clinic-beckton/">Beckton</a></li>
+          <li class="footer-areas">Close to <a href="/aesthetics-clinic-stratford/">Stratford</a>, <a href="/aesthetics-clinic-leyton/">Leyton</a>, <a href="/aesthetics-clinic-walthamstow/">Walthamstow</a> and <a href="/aesthetics-clinic-wanstead/">Wanstead</a></li>
           <li><a href="tel:{PHONE_INTL}" data-cta="footer-call">{PHONE}</a></li>
           <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
           <li class="footer-social"><a href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram" data-cta="footer-instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="{FACEBOOK}" target="_blank" rel="noopener" aria-label="Facebook" data-cta="footer-facebook"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V10.5H7.8v3h2.6V21h3.1z"/></svg></a><a href="{TIKTOK}" target="_blank" rel="noopener" aria-label="TikTok" data-cta="footer-tiktok"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg></a></li>
