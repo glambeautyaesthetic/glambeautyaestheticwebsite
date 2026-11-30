@@ -42,7 +42,7 @@ def head(b, title, desc, url, ld):
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=2)}
 </script>
-{b.VERCEL_ANALYTICS}</head>
+{b.VERCEL_ANALYTICS}{b.GOOGLE_TAG}</head>
 <body>"""
 
 
@@ -52,7 +52,7 @@ def tail(b):
 <script src="/assets/site.js?v={b.ASSET_V}" defer></script>
 <script src="/assets/depth.js?v={b.ASSET_V}" defer></script>
 <script src="/assets/chat.js?v={b.ASSET_V}" defer></script>
-</body>
+{b.WHATSAPP_CONVERSION}</body>
 </html>
 """
 

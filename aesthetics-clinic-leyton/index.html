@@ -139,6 +139,14 @@
 </script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18601411073"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18601411073');
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -559,5 +567,35 @@
 <script src="/assets/site.js?v=43" defer></script>
 <script src="/assets/depth.js?v=43" defer></script>
 <script src="/assets/chat.js?v=43" defer></script>
+<script>
+document.addEventListener('click', function (e) {
+  var link = e.target.closest('a[href*="wa.me/447988347194"]');
+  if (!link || typeof gtag !== 'function') return;
+
+  var url = link.href;
+  var opensNewTab = link.target === '_blank' || e.ctrlKey || e.metaKey || e.shiftKey;
+
+  if (opensNewTab) {
+    gtag('event', 'conversion', {
+      'send_to': 'AW-18601411073/ikeTCOTzyMIdEIGE7KVF',
+      'transport_type': 'beacon'
+    });
+  } else {
+    e.preventDefault();
+    var navigated = false;
+    var go = function () {
+      if (!navigated) {
+        navigated = true;
+        window.location.href = url;
+      }
+    };
+    gtag('event', 'conversion', {
+      'send_to': 'AW-18601411073/ikeTCOTzyMIdEIGE7KVF',
+      'event_callback': go
+    });
+    setTimeout(go, 600);
+  }
+}, true);
+</script>
 </body>
 </html>

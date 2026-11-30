@@ -29,6 +29,48 @@ MAPS = "https://www.google.com/maps/search/?api=1&query=528+High+Road+Leytonston
 ASSET_V = "43"
 # Vercel Web Analytics (turn on in the Vercel dashboard: Project > Analytics > Enable)
 VERCEL_ANALYTICS = '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>\n<script defer src="/_vercel/insights/script.js"></script>\n'
+# Google Ads: base tag (in <head>) and WhatsApp click conversion (before </body>).
+# index.html is edited by hand, so make any change there too.
+GOOGLE_TAG = '''<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18601411073"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18601411073');
+</script>
+'''
+WHATSAPP_CONVERSION = """<script>
+document.addEventListener('click', function (e) {
+  var link = e.target.closest('a[href*="wa.me/447988347194"]');
+  if (!link || typeof gtag !== 'function') return;
+
+  var url = link.href;
+  var opensNewTab = link.target === '_blank' || e.ctrlKey || e.metaKey || e.shiftKey;
+
+  if (opensNewTab) {
+    gtag('event', 'conversion', {
+      'send_to': 'AW-18601411073/ikeTCOTzyMIdEIGE7KVF',
+      'transport_type': 'beacon'
+    });
+  } else {
+    e.preventDefault();
+    var navigated = false;
+    var go = function () {
+      if (!navigated) {
+        navigated = true;
+        window.location.href = url;
+      }
+    };
+    gtag('event', 'conversion', {
+      'send_to': 'AW-18601411073/ikeTCOTzyMIdEIGE7KVF',
+      'event_callback': go
+    });
+    setTimeout(go, 600);
+  }
+}, true);
+</script>
+"""
 import extra_pages
 import salon_page
 REVIEWS = json.loads((Path(__file__).resolve().parent / "reviews.json").read_text(encoding="utf-8"))
@@ -760,7 +802,7 @@ def page(t, services):
 <script type="application/ld+json">
 {schema(t, services, url)}
 </script>
-{VERCEL_ANALYTICS}</head>
+{VERCEL_ANALYTICS}{GOOGLE_TAG}</head>
 <body>
 {header()}
 
@@ -892,13 +934,13 @@ def page(t, services):
 <script src="/assets/site.js?v={ASSET_V}" defer></script>
 <script src="/assets/depth.js?v={ASSET_V}" defer></script>
 <script src="/assets/chat.js?v={ASSET_V}" defer></script>
-</body>
+{WHATSAPP_CONVERSION}</body>
 </html>
 """
 
 
 # ---------------------------------------------------------------- Privacy policy
-PRIVACY_UPDATED = "9 November 2026"
+PRIVACY_UPDATED = "1 December 2026"
 
 PRIVACY_SECTIONS = [
   ("who-we-are", "Who we are", f"""
@@ -911,7 +953,7 @@ PRIVACY_SECTIONS = [
 <li><span><strong>When you call, WhatsApp, email or message us on Instagram, Facebook or TikTok:</strong> the details you share with us and our conversation.</span></li>
 <li><span><strong>When you book online:</strong> bookings are made through Faces (facesconsent.com), our booking provider. Faces collects your booking details and shares them with us so we can manage your appointment.</span></li>
 <li><span><strong>When you come for treatment:</strong> your contact details, date of birth, medical history, consultation notes, consent forms and treatment records. With your permission, we also take photographs of the treated area.</span></li>
-<li><span><strong>When you visit our website:</strong> our website itself doesn't use cookies or tracking tools. Some features load content from other companies; see <a href="#other-companies">Other companies on our website</a>.</span></li>
+<li><span><strong>When you visit our website:</strong> we use Google Ads to measure our advertising, which can use cookies and similar technology, and Vercel Analytics to count visits without cookies. Some features also load content from other companies; see <a href="#other-companies">Other companies on our website</a>.</span></li>
 </ul>
 """),
   ("health-information", "Your health information", """
@@ -934,7 +976,7 @@ PRIVACY_SECTIONS = [
 <p>We don't sell your information. We only share it with:</p>
 <ul>
 <li><span><strong>Faces</strong>, which runs our online booking.</span></li>
-<li><span><strong>Google</strong>, which provides our email and stores enquiries from our website form in a private Google Sheet.</span></li>
+<li><span><strong>Google</strong>, which provides our email, stores enquiries from our website form in a private Google Sheet, and measures our advertising through Google Ads.</span></li>
 <li><span><strong>WhatsApp (Meta)</strong>, if you choose to message us there.</span></li>
 <li><span><strong>Our insurers and professional advisers</strong>, if we have to deal with a claim or complaint.</span></li>
 <li><span><strong>Emergency services or your GP</strong>, in an emergency, or with your permission.</span></li>
@@ -943,6 +985,8 @@ PRIVACY_SECTIONS = [
 """),
   ("other-companies", "Other companies on our website", """
 <ul>
+<li><span><strong>Google Ads:</strong> a Google tag on every page helps us understand how well our adverts work. It tells Google which page you visited and when you tap a WhatsApp link. Google receives your device's IP address and browser details, and may set or read cookies. We don't send Google your messages or what you type into our form.</span></li>
+<li><span><strong>Vercel Analytics:</strong> counts visits to our pages without using cookies.</span></li>
 <li><span><strong>Google Fonts:</strong> our fonts load from Google's servers, which receive your device's IP address to deliver them.</span></li>
 <li><span><strong>Google Maps:</strong> the map on our home page is provided by Google, which may set cookies when the map loads.</span></li>
 <li><span><strong>Links to Faces, WhatsApp, Instagram, Facebook and TikTok:</strong> when you follow these links, those companies' own privacy policies apply.</span></li>
@@ -1017,7 +1061,7 @@ def privacy_page():
 <script type="application/ld+json">
 {ld}
 </script>
-{VERCEL_ANALYTICS}</head>
+{VERCEL_ANALYTICS}{GOOGLE_TAG}</head>
 <body>
 {header("/?consult=1#contact")}
 
@@ -1058,7 +1102,7 @@ def privacy_page():
 <script src="/assets/site.js?v={ASSET_V}" defer></script>
 <script src="/assets/depth.js?v={ASSET_V}" defer></script>
 <script src="/assets/chat.js?v={ASSET_V}" defer></script>
-</body>
+{WHATSAPP_CONVERSION}</body>
 </html>
 """
 
