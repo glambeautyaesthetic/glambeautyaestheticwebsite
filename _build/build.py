@@ -26,19 +26,13 @@ TIKTOK = "https://www.tiktok.com/@glam_beauty__aesthetics"
 ADDRESS_LINES = ["528 High Road Leytonstone", "London E11 3EE"]
 STREET, POSTCODE = "528 High Road Leytonstone", "E11 3EE"
 MAPS = "https://www.google.com/maps/search/?api=1&query=528+High+Road+Leytonstone+London+E11+3EE"
-ASSET_V = "43"
+ASSET_V = "44"
 # Vercel Web Analytics (turn on in the Vercel dashboard: Project > Analytics > Enable)
 VERCEL_ANALYTICS = '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>\n<script defer src="/_vercel/insights/script.js"></script>\n'
-# Google Ads: base tag (in <head>) and WhatsApp click conversion (before </body>).
+# Google Ads: consent script (in <head>, loads Google's tag after Accept) and WhatsApp click conversion (before </body>).
 # index.html is edited by hand, so make any change there too.
-GOOGLE_TAG = '''<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18601411073"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'AW-18601411073');
-</script>
+GOOGLE_TAG = f'''<!-- Google Ads tag (AW-18601411073): loads only after a visitor accepts, see assets/consent.js -->
+<script src="/assets/consent.js?v={ASSET_V}" defer></script>
 '''
 WHATSAPP_CONVERSION = """<script>
 document.addEventListener('click', function (e) {
@@ -519,7 +513,7 @@ def footer():
       </div>
     </div>
     <div class="footer-legal">
-      <span>© <span id="year">{date.today().year}</span> Glam Beauty Aesthetics. All rights reserved. <a href="/privacy-policy/">Privacy policy</a></span>
+      <span>© <span id="year">{date.today().year}</span> Glam Beauty Aesthetics. All rights reserved. <a href="/privacy-policy/">Privacy policy</a> <button type="button" class="cookie-settings" data-cookie-settings>Cookie settings</button></span>
       <span>Results vary from person to person. Injectable treatments are for clients aged 18 or older.</span>
     </div>
     <p class="footer-mark" aria-hidden="true" data-word="Glam"></p>
@@ -953,7 +947,7 @@ PRIVACY_SECTIONS = [
 <li><span><strong>When you call, WhatsApp, email or message us on Instagram, Facebook or TikTok:</strong> the details you share with us and our conversation.</span></li>
 <li><span><strong>When you book online:</strong> bookings are made through Faces (facesconsent.com), our booking provider. Faces collects your booking details and shares them with us so we can manage your appointment.</span></li>
 <li><span><strong>When you come for treatment:</strong> your contact details, date of birth, medical history, consultation notes, consent forms and treatment records. With your permission, we also take photographs of the treated area.</span></li>
-<li><span><strong>When you visit our website:</strong> we use Google Ads to measure our advertising, which can use cookies and similar technology, and Vercel Analytics to count visits without cookies. Some features also load content from other companies; see <a href="#other-companies">Other companies on our website</a>.</span></li>
+<li><span><strong>When you visit our website:</strong> if you accept advertising cookies, we use Google Ads to measure our advertising. We also use Vercel Analytics to count visits without cookies, and we save your cookie choice on your device for 6 months. Some features also load content from other companies; see <a href="#other-companies">Other companies on our website</a>.</span></li>
 </ul>
 """),
   ("health-information", "Your health information", """
@@ -968,6 +962,7 @@ PRIVACY_SECTIONS = [
   <div class="p-row" role="row"><span role="cell">Carrying out your treatment safely and keeping treatment records</span><span role="cell">To carry out our agreement with you, and your explicit consent for health information</span></div>
   <div class="p-row" role="row"><span role="cell">Before and after photos for your treatment record</span><span role="cell">Your consent</span></div>
   <div class="p-row" role="row"><span role="cell">Using your photos or review on our website or social media</span><span role="cell">Only with your separate, written consent, which you can withdraw at any time</span></div>
+  <div class="p-row" role="row"><span role="cell">Measuring our adverts with Google Ads</span><span role="cell">Your consent, which you can withdraw at any time in Cookie settings</span></div>
   <div class="p-row" role="row"><span role="cell">Handling complaints, insurance claims and legal requirements</span><span role="cell">Legal obligations, and our legitimate interest in protecting our business</span></div>
 </div>
 <p>We don't send marketing messages unless you've asked to receive them, and you can ask us to stop at any time.</p>
@@ -976,7 +971,7 @@ PRIVACY_SECTIONS = [
 <p>We don't sell your information. We only share it with:</p>
 <ul>
 <li><span><strong>Faces</strong>, which runs our online booking.</span></li>
-<li><span><strong>Google</strong>, which provides our email, stores enquiries from our website form in a private Google Sheet, and measures our advertising through Google Ads.</span></li>
+<li><span><strong>Google</strong>, which provides our email, stores enquiries from our website form in a private Google Sheet, and, if you accept advertising cookies, measures our advertising through Google Ads.</span></li>
 <li><span><strong>WhatsApp (Meta)</strong>, if you choose to message us there.</span></li>
 <li><span><strong>Our insurers and professional advisers</strong>, if we have to deal with a claim or complaint.</span></li>
 <li><span><strong>Emergency services or your GP</strong>, in an emergency, or with your permission.</span></li>
@@ -985,7 +980,7 @@ PRIVACY_SECTIONS = [
 """),
   ("other-companies", "Other companies on our website", """
 <ul>
-<li><span><strong>Google Ads:</strong> a Google tag on every page helps us understand how well our adverts work. It tells Google which page you visited and when you tap a WhatsApp link. Google receives your device's IP address and browser details, and may set or read cookies. We don't send Google your messages or what you type into our form.</span></li>
+<li><span><strong>Google Ads:</strong> if you accept advertising cookies, a Google tag loads to help us understand how well our adverts work. It tells Google which pages you visit, which may suggest a treatment you're interested in, and when you tap a WhatsApp link. Google receives your device's IP address and browser details, and may set or read cookies. We've turned off ad personalisation, and we don't send Google your chat or WhatsApp messages or the details in our contact form. If you reject, or haven't chosen, the tag doesn't load. To change your choice, tap <strong>Cookie settings</strong> at the bottom of any page.</span></li>
 <li><span><strong>Vercel Analytics:</strong> counts visits to our pages without using cookies.</span></li>
 <li><span><strong>Google Fonts:</strong> our fonts load from Google's servers, which receive your device's IP address to deliver them.</span></li>
 <li><span><strong>Google Maps:</strong> the map on our home page is provided by Google, which may set cookies when the map loads.</span></li>

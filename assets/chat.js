@@ -146,9 +146,9 @@
   var engine = null, kb = null, loading = null, started = false;
 
   function track(name, label) {
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: name, cta_location: label });
-    if (typeof window.gtag === "function") window.gtag("event", name, { cta_location: label });
+    // Stays on the page: chat topics can be health information (see site.js)
+    window.siteEvents = window.siteEvents || [];
+    window.siteEvents.push({ event: name, label: label });
   }
   function load() {
     if (loading) return loading;

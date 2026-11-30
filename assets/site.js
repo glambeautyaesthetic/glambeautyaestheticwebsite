@@ -5,15 +5,11 @@
   var $ = function(s, r){ return (r||document).querySelector(s); };
   var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
 
-  /* ---------- Click tracking (GA4 / Tag Manager ready) ----------
-     Every booking button sends a "book_click" event with where it was clicked.
-     Calls send "call_click". Add your GA4 or GTM snippet in <head> to collect them. */
-  window.dataLayer = window.dataLayer || [];
-  function track(name, label){
-    var data = { event: name, cta_location: label };
-    window.dataLayer.push(data);
-    if (typeof window.gtag === "function") window.gtag("event", name, { cta_location: label });
-  }
+  /* ---------- Click events ----------
+     Kept on the page only. Labels can include the treatment or chat topic someone chose,
+     so don't send them to gtag or dataLayer, which Google's tag reads. */
+  window.siteEvents = window.siteEvents || [];
+  function track(name, label){ window.siteEvents.push({ event: name, label: label }); }
   $$(".js-book").forEach(function(a){
     var label = a.getAttribute("data-cta") || "unknown";
     a.href = BOOK_URL + (BOOK_URL.indexOf("?") === -1 ? "?" : "&") + "utm_source=website&utm_medium=book_button&utm_content=" + encodeURIComponent(label);
