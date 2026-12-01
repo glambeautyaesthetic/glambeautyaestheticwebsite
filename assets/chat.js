@@ -1,6 +1,6 @@
 /* Glam Assistant: a small on-site chat that answers from assets/chat-kb.json.
    No AI service: answers come only from the clinic's own information, and the
-   matching is tolerant of typos ("fillr" → "filler", "botx" → "botox"). */
+   matching is tolerant of typos ("fillr" → "filler", "wrinkel" → "wrinkle"). */
 (function () {
   "use strict";
 
@@ -141,7 +141,7 @@
   if (typeof document === "undefined") return;
 
   /* ================================================================ UI */
-  var KB_URL = "/assets/chat-kb.json?v=43";
+  var KB_URL = "/assets/chat-kb.json?v=45";
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var engine = null, kb = null, loading = null, started = false;
 

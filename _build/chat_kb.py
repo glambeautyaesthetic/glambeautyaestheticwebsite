@@ -48,8 +48,8 @@ PHRASES = [
 
 # Single words mapped to the word the knowledge base uses (keys are already stemmed)
 SYN = {
-    "botox": "antiwrinkle", "tox": "antiwrinkle", "toxin": "antiwrinkle", "wrinkle": "antiwrinkle", "botulinum": "antiwrinkle",
-    "bottox": "antiwrinkle", "baby": "antiwrinkle",
+    # Don't add prescription drug names here: this list is published, and Google Ads checks landing pages for them
+    "wrinkle": "antiwrinkle", "baby": "antiwrinkle", "tox": "antiwrinkle",
     "lip": "lip", "pout": "lip", "plump": "lip",
     "poly": "polynucleotide", "polynucleotide": "polynucleotide", "pn": "polynucleotide", "polynucleotides": "polynucleotide",
     "exosome": "exosome", "exo": "exosome",
@@ -164,7 +164,7 @@ def strip_tags(s):
 # ---------------------------------------------------------------- extra words per treatment / service
 PAGE_WORDS = {
     "lip-filler-london": "lip filler lips pout plump volume lipflip",
-    "anti-wrinkle-injections-london": "antiwrinkle botox wrinkle lines forehead frown crowsfeet 11s",
+    "anti-wrinkle-injections-london": "antiwrinkle wrinkle lines forehead frown crowsfeet 11s",
     "dermal-fillers-london": "dermal filler cheek jawline chin nose rhinoplasty nasolabial contour",
     "tear-trough-filler-london": "teartrough tear trough undereye darkcircle hollow",
     "skin-boosters-london": "skinbooster skin booster polynucleotide exosome exotox nad glow hydration",

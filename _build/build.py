@@ -26,7 +26,7 @@ TIKTOK = "https://www.tiktok.com/@glam_beauty__aesthetics"
 ADDRESS_LINES = ["528 High Road Leytonstone", "London E11 3EE"]
 STREET, POSTCODE = "528 High Road Leytonstone", "E11 3EE"
 MAPS = "https://www.google.com/maps/search/?api=1&query=528+High+Road+Leytonstone+London+E11+3EE"
-ASSET_V = "44"
+ASSET_V = "45"
 # Vercel Web Analytics (turn on in the Vercel dashboard: Project > Analytics > Enable)
 VERCEL_ANALYTICS = '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>\n<script defer src="/_vercel/insights/script.js"></script>\n'
 # Google Ads: consent script (in <head>, loads Google's tag after Accept) and WhatsApp click conversion (before </body>).
@@ -236,7 +236,7 @@ TREATMENTS = [
 <li><span><strong>Polynucleotides (£125):</strong> help the skin repair and renew itself. Popular for crepey skin and fine lines.</span></li>
 <li><span><strong>Under-eye booster (£95):</strong> for dark circles, puffiness and thin skin under the eyes.</span></li>
 <li><span><strong>Exosomes (£125):</strong> a regenerative treatment to improve texture and support healing.</span></li>
-<li><span><strong>Exo-Tox (£125):</strong> exosomes combined with toxin for a smooth, glass-skin finish.</span></li>
+<li><span><strong>Exo-Tox (£125):</strong> exosomes combined with an anti-wrinkle treatment for a smooth, glass-skin finish.</span></li>
 <li><span><strong>NAD+ therapy (£125):</strong> boosts cellular energy to support general skin health.</span></li>
 <li><span><strong>Lip booster with pink blush (£125):</strong> hydration and a soft tint for the lips.</span></li>
 </ul>
