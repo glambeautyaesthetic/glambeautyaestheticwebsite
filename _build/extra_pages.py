@@ -176,7 +176,8 @@ def business_ld(b, area=None):
                     "postalCode": b.POSTCODE, "addressCountry": "GB"},
     }
     if area:
-        biz["areaServed"] = [{"@type": "Place", "name": f"{area}, London"}, {"@type": "Place", "name": "Leytonstone, London"}]
+        names = [area] if area == "Leytonstone" else [area, "Leytonstone"]
+        biz["areaServed"] = [{"@type": "Place", "name": f"{n}, London"} for n in names]
     return biz
 
 
@@ -184,6 +185,30 @@ def business_ld(b, area=None):
 FROM_STATION_HR = "<li><span><strong>From the station:</strong> the clinic is at 528 High Road Leytonstone, E11 3EE, a couple of minutes' walk from Leytonstone High Road station and around 10 minutes' walk from Leytonstone station.</span></li>"
 
 AREAS = [
+  {
+    "slug": "aesthetics-clinic-leytonstone", "place": "Leytonstone", "postcode": "E11",
+    "title": "Leytonstone Aesthetics Clinic, E11 | Glam Beauty Aesthetics",
+    "description": "Aesthetics clinic on High Road Leytonstone, E11, by Leytonstone High Road station. Lip filler, skin boosters, facials and a free consultation.",
+    "h1_em": "in Leytonstone.",
+    "faq_title": "Our Leytonstone clinic, <em>answered.</em>",
+    "sub": "On High Road Leytonstone, a couple of minutes' walk from Leytonstone High Road station. Natural-looking treatments planned around your features, with a free consultation first.",
+    "fact": ("2 min", "Walk from Leytonstone High Road"),
+    "intro": "<p>Glam Beauty Aesthetics is a beauty salon and aesthetics clinic at 528 High Road Leytonstone, E11 3EE. If you live or work in Leytonstone or Cann Hall, we're right on your doorstep. It's a calm, private space where you can talk through what you'd like without feeling rushed, and every treatment is planned around your own features.</p>",
+    "travel": """<h2>Finding us in Leytonstone</h2>
+<ul>
+<li><span><strong>Suffragette line:</strong> Leytonstone High Road station is a couple of minutes' walk away.</span></li>
+<li><span><strong>Central line:</strong> Leytonstone station is around 10 minutes' walk away.</span></li>
+<li><span><strong>Address:</strong> 528 High Road Leytonstone, London E11 3EE.</span></li>
+</ul>""",
+    "popular": "<p>Clients from Leytonstone often book lip filler, skin boosters, the Korean glass facial and bridal hair and makeup. If lines and wrinkles are bothering you, book a free consultation. We'll look at your skin, explain the options that may suit you and let you decide in your own time.</p>",
+    "services": ["lip05", "fl1", "pn", "kgf", "derm", "bridal"],
+    "treatments": ["lip-filler-london", "dermal-fillers-london", "skin-boosters-london", "microneedling-london", "pdo-thread-lift-london", "bridal-hair-makeup-london"],
+    "reviews": ["leila", "toni", "saira"],
+    "faqs": [
+      ("Where is Glam Beauty Aesthetics in Leytonstone?", "We're at 528 High Road Leytonstone, London E11 3EE, a couple of minutes' walk from Leytonstone High Road station and around 10 minutes' walk from Leytonstone station on the Central line."),
+      ("Can I talk to someone about lines and wrinkles?", "Yes. Book a free consultation and we'll look at your skin, talk through what's bothering you and explain the options that may suit you, with no pressure to book a treatment."),
+    ],
+  },
   {
     "slug": "aesthetics-clinic-stratford", "place": "Stratford", "postcode": "E15",
     "title": "Stratford Aesthetics Clinic, E15 | Glam Beauty Aesthetics",
@@ -313,7 +338,7 @@ def area_page(b, a, services):
   </div>
   <div class="wrap">
     <span class="eyebrow rise">{place} · {a['postcode']}</span>
-    <h1 id="page-title" class="hero-display"><span class="line"><span>Aesthetics clinic</span></span> <em class="line"><span>close to {place}.</span></em></h1>
+    <h1 id="page-title" class="hero-display"><span class="line"><span>Aesthetics clinic</span></span> <em class="line"><span>{a.get('h1_em', 'close to ' + place + '.')}</span></em></h1>
     <p class="hero-sub rise">{a['sub']}</p>
     <div class="hero-ctas rise">
       <a class="btn btn-primary js-book" data-cta="{slug}-hero" data-magnetic href="{b.BOOK}">Book an appointment {b.ARROW}</a>
@@ -372,7 +397,7 @@ def area_page(b, a, services):
   <div class="wrap faq-grid">
     <div class="reveal">
       <span class="eyebrow">Questions</span>
-      <h2 class="h2" id="faq-title">Visiting from {place}, <em>answered.</em></h2>
+      <h2 class="h2" id="faq-title">{a.get('faq_title', 'Visiting from ' + place + ', <em>answered.</em>')}</h2>
       <p class="lede" style="margin-bottom:28px">Anything else, call <a href="tel:{b.PHONE_INTL}" data-cta="{slug}-faq-call">{b.PHONE}</a>. More answers in our <a href="/guides/">treatment guides</a>.</p>
       <a class="btn btn-primary js-book" data-cta="{slug}-faq" href="{b.BOOK}">Book now</a>
     </div>
@@ -676,7 +701,7 @@ def guides_index(b, services):
   <div class="wrap">
     <span class="eyebrow">Visit us</span>
     <h2 class="h2" id="areas-title" style="margin-bottom:18px">Leytonstone, <em>E11.</em></h2>
-    <p class="lede" style="max-width:60ch">We're at 528 High Road Leytonstone, a couple of minutes from Leytonstone High Road station, and easy to reach from <a href="/aesthetics-clinic-stratford/">Stratford</a>, <a href="/aesthetics-clinic-leyton/">Leyton</a>, <a href="/aesthetics-clinic-walthamstow/">Walthamstow</a> and <a href="/aesthetics-clinic-wanstead/">Wanstead</a>.</p>
+    <p class="lede" style="max-width:60ch">We're at 528 High Road Leytonstone (<a href="/aesthetics-clinic-leytonstone/">about our Leytonstone clinic</a>), a couple of minutes from Leytonstone High Road station, and easy to reach from <a href="/aesthetics-clinic-stratford/">Stratford</a>, <a href="/aesthetics-clinic-leyton/">Leyton</a>, <a href="/aesthetics-clinic-walthamstow/">Walthamstow</a> and <a href="/aesthetics-clinic-wanstead/">Wanstead</a>.</p>
   </div>
 </section>
 

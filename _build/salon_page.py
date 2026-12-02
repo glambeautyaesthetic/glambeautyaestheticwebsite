@@ -110,7 +110,7 @@ def page(b, services):
 <h2>Aesthetic treatments too</h2>
 <p>Alongside salon treatments, we offer <a href="/anti-wrinkle-injections-london/">anti-wrinkle injections</a>, <a href="/lip-filler-london/">lip filler</a>, <a href="/dermal-fillers-london/">dermal fillers</a>, <a href="/skin-boosters-london/">skin boosters</a> and <a href="/pdo-thread-lift-london/">PDO thread lifts</a>, carried out by a Level 4 qualified practitioner working together with a qualified nurse.</p>
 <h2>Finding us</h2>
-<p>We're a couple of minutes' walk from Leytonstone High Road station on the Suffragette line and around 10 minutes from Leytonstone station on the Central line, and easy to reach from <a href="/aesthetics-clinic-stratford/">Stratford</a>, <a href="/aesthetics-clinic-leyton/">Leyton</a>, <a href="/aesthetics-clinic-walthamstow/">Walthamstow</a> and <a href="/aesthetics-clinic-wanstead/">Wanstead</a>.</p>
+<p>We're on High Road Leytonstone (<a href="/aesthetics-clinic-leytonstone/">see our Leytonstone clinic</a>), a couple of minutes' walk from Leytonstone High Road station on the Suffragette line and around 10 minutes from Leytonstone station on the Central line, and easy to reach from <a href="/aesthetics-clinic-stratford/">Stratford</a>, <a href="/aesthetics-clinic-leyton/">Leyton</a>, <a href="/aesthetics-clinic-walthamstow/">Walthamstow</a> and <a href="/aesthetics-clinic-wanstead/">Wanstead</a>.</p>
 {x.AREA_WHY}
       <p style="margin-top:28px"><a class="btn btn-primary js-book" data-cta="{s}-body" href="{b.BOOK}" style="color:#fff">Book an appointment {b.ARROW}</a></p>
     </article>
