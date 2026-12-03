@@ -26,14 +26,40 @@ TIKTOK = "https://www.tiktok.com/@glam_beauty__aesthetics"
 ADDRESS_LINES = ["528 High Road Leytonstone", "London E11 3EE"]
 STREET, POSTCODE = "528 High Road Leytonstone", "E11 3EE"
 MAPS = "https://www.google.com/maps/search/?api=1&query=528+High+Road+Leytonstone+London+E11+3EE"
-ASSET_V = "46"
+ASSET_V = "47"
 # Vercel Web Analytics (turn on in the Vercel dashboard: Project > Analytics > Enable)
 VERCEL_ANALYTICS = '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>\n<script defer src="/_vercel/insights/script.js"></script>\n'
 # Google Ads: consent script (in <head>, loads Google's tag after Accept) and WhatsApp click conversion (before </body>).
 # index.html is edited by hand, so make any change there too.
+BOOK_CONVERSION = '''<!-- Google Ads Conversion: Book_Now_Button_Click -->
+<script>
+document.addEventListener('click', function(e) {
+  var el = e.target.closest('a, button');
+  if (!el) return;
+
+  var href = (el.getAttribute('href') || '').toLowerCase();
+  var text = (el.textContent || '').trim().toLowerCase();
+
+  // Matches Faces booking links, /book URLs, or any button/link containing "book now" / "book appointment"
+  var isBookNow =
+    href.indexOf('facesconsent.com') !== -1 ||
+    href.indexOf('faces.app') !== -1 ||
+    href.indexOf('/book') !== -1 ||
+    text.indexOf('book now') !== -1 ||
+    text.indexOf('book appointment') !== -1;
+
+  if (isBookNow && typeof gtag === 'function') {
+    gtag('event', 'conversion', {
+      'send_to': 'AW-18601411073/l9_kCIry2sQdEIGE7KVF',
+      'transport_type': 'beacon' // booking links open in the same tab, so let the hit finish sending
+    });
+  }
+}, true);
+</script>
+'''
 GOOGLE_TAG = f'''<!-- Google Ads tag (AW-18601411073): loads only after a visitor accepts, see assets/consent.js -->
 <script src="/assets/consent.js?v={ASSET_V}" defer></script>
-'''
+''' + BOOK_CONVERSION
 WHATSAPP_CONVERSION = """<script>
 document.addEventListener('click', function (e) {
   var link = e.target.closest('a[href*="wa.me/447988347194"]');
@@ -934,7 +960,7 @@ def page(t, services):
 
 
 # ---------------------------------------------------------------- Privacy policy
-PRIVACY_UPDATED = "1 December 2026"
+PRIVACY_UPDATED = "4 December 2026"
 
 PRIVACY_SECTIONS = [
   ("who-we-are", "Who we are", f"""
@@ -962,7 +988,7 @@ PRIVACY_SECTIONS = [
   <div class="p-row" role="row"><span role="cell">Carrying out your treatment safely and keeping treatment records</span><span role="cell">To carry out our agreement with you, and your explicit consent for health information</span></div>
   <div class="p-row" role="row"><span role="cell">Before and after photos for your treatment record</span><span role="cell">Your consent</span></div>
   <div class="p-row" role="row"><span role="cell">Using your photos or review on our website or social media</span><span role="cell">Only with your separate, written consent, which you can withdraw at any time</span></div>
-  <div class="p-row" role="row"><span role="cell">Measuring our adverts with Google Ads</span><span role="cell">Your consent, which you can withdraw at any time in Cookie settings</span></div>
+  <div class="p-row" role="row"><span role="cell">Measuring our adverts with Google Ads, including WhatsApp and booking taps</span><span role="cell">Your consent, which you can withdraw at any time in Cookie settings</span></div>
   <div class="p-row" role="row"><span role="cell">Handling complaints, insurance claims and legal requirements</span><span role="cell">Legal obligations, and our legitimate interest in protecting our business</span></div>
 </div>
 <p>We don't send marketing messages unless you've asked to receive them, and you can ask us to stop at any time.</p>
@@ -980,7 +1006,7 @@ PRIVACY_SECTIONS = [
 """),
   ("other-companies", "Other companies on our website", """
 <ul>
-<li><span><strong>Google Ads:</strong> if you accept advertising cookies, a Google tag loads to help us understand how well our adverts work. It tells Google which pages you visit, which may suggest a treatment you're interested in, and when you tap a WhatsApp link. Google receives your device's IP address and browser details, and may set or read cookies. We've turned off ad personalisation, and we don't send Google your chat or WhatsApp messages or the details in our contact form. If you reject, or haven't chosen, the tag doesn't load. To change your choice, tap <strong>Cookie settings</strong> at the bottom of any page.</span></li>
+<li><span><strong>Google Ads:</strong> if you accept advertising cookies, a Google tag loads to help us understand how well our adverts work. It tells Google which pages you visit, which may suggest a treatment you're interested in, and when you tap a WhatsApp link or a booking button. Google receives your device's IP address and browser details, and may set or read cookies. We've turned off ad personalisation, and we don't send Google your chat or WhatsApp messages or the details in our contact form. If you reject, or haven't chosen, the tag doesn't load. To change your choice, tap <strong>Cookie settings</strong> at the bottom of any page.</span></li>
 <li><span><strong>Vercel Analytics:</strong> counts visits to our pages without using cookies.</span></li>
 <li><span><strong>Google Fonts:</strong> our fonts load from Google's servers, which receive your device's IP address to deliver them.</span></li>
 <li><span><strong>Google Maps:</strong> the map on our home page is provided by Google, which may set cookies when the map loads.</span></li>

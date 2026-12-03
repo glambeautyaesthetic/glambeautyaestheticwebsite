@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=46">
+<link rel="stylesheet" href="/assets/site.css?v=47">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -27,7 +27,7 @@
       "name": "Privacy Policy | Glam Beauty Aesthetics",
       "description": "How Glam Beauty Aesthetics collects, uses and protects your personal information, and your rights under UK data protection law.",
       "inLanguage": "en-GB",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-04",
       "isPartOf": {
         "@id": "https://www.glambeautyaesthetic.com/#website"
       }
@@ -55,7 +55,32 @@
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <!-- Google Ads tag (AW-18601411073): loads only after a visitor accepts, see assets/consent.js -->
-<script src="/assets/consent.js?v=46" defer></script>
+<script src="/assets/consent.js?v=47" defer></script>
+<!-- Google Ads Conversion: Book_Now_Button_Click -->
+<script>
+document.addEventListener('click', function(e) {
+  var el = e.target.closest('a, button');
+  if (!el) return;
+
+  var href = (el.getAttribute('href') || '').toLowerCase();
+  var text = (el.textContent || '').trim().toLowerCase();
+
+  // Matches Faces booking links, /book URLs, or any button/link containing "book now" / "book appointment"
+  var isBookNow =
+    href.indexOf('facesconsent.com') !== -1 ||
+    href.indexOf('faces.app') !== -1 ||
+    href.indexOf('/book') !== -1 ||
+    text.indexOf('book now') !== -1 ||
+    text.indexOf('book appointment') !== -1;
+
+  if (isBookNow && typeof gtag === 'function') {
+    gtag('event', 'conversion', {
+      'send_to': 'AW-18601411073/l9_kCIry2sQdEIGE7KVF',
+      'transport_type': 'beacon' // booking links open in the same tab, so let the hit finish sending
+    });
+  }
+}, true);
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -103,7 +128,7 @@
   <div class="wrap">
     <span class="eyebrow rise">Your information</span>
     <h1 id="page-title" class="hero-display"><span class="line"><span>Privacy</span></span> <em class="line"><span>policy.</span></em></h1>
-    <p class="hero-sub rise">What we collect, why we use it, and how you stay in control of it. Last updated 1 December 2026.</p>
+    <p class="hero-sub rise">What we collect, why we use it, and how you stay in control of it. Last updated 4 December 2026.</p>
   </div>
 </section>
 
@@ -157,7 +182,7 @@
   <div class="p-row" role="row"><span role="cell">Carrying out your treatment safely and keeping treatment records</span><span role="cell">To carry out our agreement with you, and your explicit consent for health information</span></div>
   <div class="p-row" role="row"><span role="cell">Before and after photos for your treatment record</span><span role="cell">Your consent</span></div>
   <div class="p-row" role="row"><span role="cell">Using your photos or review on our website or social media</span><span role="cell">Only with your separate, written consent, which you can withdraw at any time</span></div>
-  <div class="p-row" role="row"><span role="cell">Measuring our adverts with Google Ads</span><span role="cell">Your consent, which you can withdraw at any time in Cookie settings</span></div>
+  <div class="p-row" role="row"><span role="cell">Measuring our adverts with Google Ads, including WhatsApp and booking taps</span><span role="cell">Your consent, which you can withdraw at any time in Cookie settings</span></div>
   <div class="p-row" role="row"><span role="cell">Handling complaints, insurance claims and legal requirements</span><span role="cell">Legal obligations, and our legitimate interest in protecting our business</span></div>
 </div>
 <p>We don't send marketing messages unless you've asked to receive them, and you can ask us to stop at any time.</p>
@@ -177,7 +202,7 @@
 <section class="p-sec" id="other-companies" aria-labelledby="other-companies-h">
 <h2 id="other-companies-h">Other companies on our website</h2>
 <ul>
-<li><span><strong>Google Ads:</strong> if you accept advertising cookies, a Google tag loads to help us understand how well our adverts work. It tells Google which pages you visit, which may suggest a treatment you're interested in, and when you tap a WhatsApp link. Google receives your device's IP address and browser details, and may set or read cookies. We've turned off ad personalisation, and we don't send Google your chat or WhatsApp messages or the details in our contact form. If you reject, or haven't chosen, the tag doesn't load. To change your choice, tap <strong>Cookie settings</strong> at the bottom of any page.</span></li>
+<li><span><strong>Google Ads:</strong> if you accept advertising cookies, a Google tag loads to help us understand how well our adverts work. It tells Google which pages you visit, which may suggest a treatment you're interested in, and when you tap a WhatsApp link or a booking button. Google receives your device's IP address and browser details, and may set or read cookies. We've turned off ad personalisation, and we don't send Google your chat or WhatsApp messages or the details in our contact form. If you reject, or haven't chosen, the tag doesn't load. To change your choice, tap <strong>Cookie settings</strong> at the bottom of any page.</span></li>
 <li><span><strong>Vercel Analytics:</strong> counts visits to our pages without using cookies.</span></li>
 <li><span><strong>Google Fonts:</strong> our fonts load from Google's servers, which receive your device's IP address to deliver them.</span></li>
 <li><span><strong>Google Maps:</strong> the map on our home page is provided by Google, which may set cookies when the map loads.</span></li>
@@ -219,7 +244,7 @@
 </section>
 <section class="p-sec" id="changes" aria-labelledby="changes-h">
 <h2 id="changes-h">Changes to this policy</h2>
-<p>We'll update this page if anything changes. This version was last updated on 1 December 2026.</p>
+<p>We'll update this page if anything changes. This version was last updated on 4 December 2026.</p>
 </section>
     </article>
   </div>
@@ -285,9 +310,9 @@
   <a class="btn btn-ghost" href="tel:+447988347194" data-cta="mobile-call" aria-label="Call the clinic">Call</a>
 </div>
 
-<script src="/assets/site.js?v=46" defer></script>
-<script src="/assets/depth.js?v=46" defer></script>
-<script src="/assets/chat.js?v=46" defer></script>
+<script src="/assets/site.js?v=47" defer></script>
+<script src="/assets/depth.js?v=47" defer></script>
+<script src="/assets/chat.js?v=47" defer></script>
 <script>
 document.addEventListener('click', function (e) {
   var link = e.target.closest('a[href*="wa.me/447988347194"]');

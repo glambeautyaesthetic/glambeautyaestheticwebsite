@@ -1,6 +1,7 @@
 /* Cookie consent for Google Ads.
    Google's tag only loads after a visitor taps Accept. The choice is kept for 6 months,
    and "Cookie settings" in the footer lets them change it at any time.
+   Conversions (WhatsApp and Book Now taps) are sent by small listeners in each page, only once gtag exists.
    Ad personalisation stays off: this is a clinic, and page addresses can hint at someone's health. */
 (function () {
   "use strict";
@@ -69,7 +70,7 @@
     banner.setAttribute("aria-labelledby", "consent-title");
     banner.innerHTML =
       '<h2 id="consent-title">Advertising cookies</h2>' +
-      '<p>Can we use Google Ads cookies to see which adverts lead to WhatsApp clicks? Google would receive details such as the page you\'re on, which may suggest a treatment you\'re interested in. ' +
+      '<p>Can we use Google Ads cookies to see which adverts lead to WhatsApp messages and bookings? Google would receive details such as the page you\'re on, which may suggest a treatment you\'re interested in. ' +
       'The site works the same either way. <a href="/privacy-policy/#other-companies">Privacy policy</a></p>' +
       '<p class="consent-now" hidden></p>' +
       '<div class="consent-btns">' +

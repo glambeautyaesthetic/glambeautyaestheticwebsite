@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=46">
+<link rel="stylesheet" href="/assets/site.css?v=47">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -160,7 +160,32 @@
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <!-- Google Ads tag (AW-18601411073): loads only after a visitor accepts, see assets/consent.js -->
-<script src="/assets/consent.js?v=46" defer></script>
+<script src="/assets/consent.js?v=47" defer></script>
+<!-- Google Ads Conversion: Book_Now_Button_Click -->
+<script>
+document.addEventListener('click', function(e) {
+  var el = e.target.closest('a, button');
+  if (!el) return;
+
+  var href = (el.getAttribute('href') || '').toLowerCase();
+  var text = (el.textContent || '').trim().toLowerCase();
+
+  // Matches Faces booking links, /book URLs, or any button/link containing "book now" / "book appointment"
+  var isBookNow =
+    href.indexOf('facesconsent.com') !== -1 ||
+    href.indexOf('faces.app') !== -1 ||
+    href.indexOf('/book') !== -1 ||
+    text.indexOf('book now') !== -1 ||
+    text.indexOf('book appointment') !== -1;
+
+  if (isBookNow && typeof gtag === 'function') {
+    gtag('event', 'conversion', {
+      'send_to': 'AW-18601411073/l9_kCIry2sQdEIGE7KVF',
+      'transport_type': 'beacon' // booking links open in the same tab, so let the hit finish sending
+    });
+  }
+}, true);
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -584,9 +609,9 @@
   <a class="btn btn-ghost" href="tel:+447988347194" data-cta="mobile-call" aria-label="Call the clinic">Call</a>
 </div>
 
-<script src="/assets/site.js?v=46" defer></script>
-<script src="/assets/depth.js?v=46" defer></script>
-<script src="/assets/chat.js?v=46" defer></script>
+<script src="/assets/site.js?v=47" defer></script>
+<script src="/assets/depth.js?v=47" defer></script>
+<script src="/assets/chat.js?v=47" defer></script>
 <script>
 document.addEventListener('click', function (e) {
   var link = e.target.closest('a[href*="wa.me/447988347194"]');
