@@ -26,7 +26,7 @@ TIKTOK = "https://www.tiktok.com/@glam_beauty__aesthetics"
 ADDRESS_LINES = ["528 High Road Leytonstone", "London E11 3EE"]
 STREET, POSTCODE = "528 High Road Leytonstone", "E11 3EE"
 MAPS = "https://www.google.com/maps/search/?api=1&query=528+High+Road+Leytonstone+London+E11+3EE"
-ASSET_V = "48"
+ASSET_V = "49"
 # Vercel Web Analytics (turn on in the Vercel dashboard: Project > Analytics > Enable)
 VERCEL_ANALYTICS = '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>\n<script defer src="/_vercel/insights/script.js"></script>\n'
 # Google Ads: consent script (in <head>, loads Google's tag after Accept) and WhatsApp click conversion (before </body>).
@@ -974,7 +974,7 @@ PRIVACY_SECTIONS = [
 <li><span><strong>When you call, WhatsApp, email or message us on Instagram, Facebook or TikTok:</strong> the details you share with us and our conversation.</span></li>
 <li><span><strong>When you book online:</strong> bookings are made through Faces (facesconsent.com), our booking provider. Faces collects your booking details and shares them with us so we can manage your appointment.</span></li>
 <li><span><strong>When you come for treatment:</strong> your contact details, date of birth, medical history, consultation notes, consent forms and treatment records. With your permission, we also take photographs of the treated area.</span></li>
-<li><span><strong>When you visit our website:</strong> if you accept advertising cookies, we use Google Ads to measure our advertising. We also use Vercel Analytics to count visits without cookies, and we save your cookie choice on your device for 6 months. During a visit, your browser also remembers if you've closed our offer pop-up. Some features also load content from other companies; see <a href="#other-companies">Other companies on our website</a>.</span></li>
+<li><span><strong>When you visit our website:</strong> if you accept advertising cookies, we use Google Ads to measure our advertising. We also use Vercel Analytics to count visits without cookies, and we save your cookie choice on your device for 6 months. Some features also load content from other companies; see <a href="#other-companies">Other companies on our website</a>.</span></li>
 </ul>
 """),
   ("health-information", "Your health information", """
