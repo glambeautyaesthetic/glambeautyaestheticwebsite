@@ -1030,3 +1030,24 @@ a.rv-tag:hover{background:rgba(63,77,57,.07)}
   .consent-open .chat-fab,.consent-open .chat-teaser{display:none}
 }
 @media (prefers-reduced-motion:reduce){.consent{transition:none}}
+/* December offer pop-up */
+dialog.offer{width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;margin:auto;padding:36px 32px 26px;border:1px solid rgba(235,203,159,.45);border-radius:var(--radius);background:radial-gradient(120% 90% at 0% 0%,var(--band-2),var(--band) 55%,var(--band-deep));color:var(--porcelain);text-align:center;box-shadow:0 40px 90px -30px rgba(20,10,16,.7)}
+dialog.offer::backdrop{background:rgba(20,10,16,.6)}
+dialog.offer[open]{animation:offer-in .45s var(--ease)}
+@keyframes offer-in{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.offer-x{position:absolute;top:8px;right:10px;width:40px;height:40px;border:0;background:none;color:var(--porcelain);font-size:28px;line-height:1;cursor:pointer;opacity:.85}
+.offer-x:hover{opacity:1}
+.offer-eyebrow{display:block;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--band-gold);margin-bottom:12px}
+.offer h2{font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,6vw,2.15rem);line-height:1.08;margin:0 0 14px}
+.offer-lead{font-size:15.5px;line-height:1.55;margin:0 auto 16px;max-width:32ch;color:rgba(247,240,238,.92)}
+.offer-lead strong{color:var(--band-gold);font-weight:600}
+.offer-code{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 20px;padding:10px 12px 10px 18px;border:1px dashed rgba(235,203,159,.75);border-radius:var(--radius);width:max-content;max-width:100%}
+.offer-code span{font-family:var(--display);font-size:1.6rem;letter-spacing:.06em;color:var(--band-gold)}
+.offer-copy{border:1px solid rgba(247,240,238,.45);background:none;color:var(--porcelain);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-radius:var(--radius);cursor:pointer}
+.offer-copy:hover{border-color:var(--porcelain)}
+.offer-ctas{display:grid;gap:10px}
+.offer-ctas .btn{width:100%}
+.btn-outline-light{border:1px solid rgba(247,240,238,.6);color:var(--porcelain);background:transparent}
+.btn-outline-light:hover{border-color:var(--porcelain);background:rgba(247,240,238,.08)}
+.offer-terms{font-size:12px;line-height:1.5;color:rgba(247,240,238,.85);margin:16px 0 0}
+@media (prefers-reduced-motion:reduce){dialog.offer[open]{animation:none}}

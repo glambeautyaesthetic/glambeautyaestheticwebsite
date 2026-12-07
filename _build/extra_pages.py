@@ -52,6 +52,7 @@ def tail(b):
 <script src="/assets/site.js?v={b.ASSET_V}" defer></script>
 <script src="/assets/depth.js?v={b.ASSET_V}" defer></script>
 <script src="/assets/chat.js?v={b.ASSET_V}" defer></script>
+<script src="/assets/offer.js?v={b.ASSET_V}" defer></script>
 {b.WHATSAPP_CONVERSION}</body>
 </html>
 """
