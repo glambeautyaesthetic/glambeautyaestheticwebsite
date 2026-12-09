@@ -21,6 +21,12 @@
     '<h2 id="offer-title">Only 4 spots are available for December</h2>' +
     '<p class="offer-lead">Book quickly and get <strong>20% off</strong>. Type this code on WhatsApp before booking:</p>' +
     '<div class="offer-code"><span>' + CODE + '</span><button type="button" class="offer-copy">Copy code</button></div>' +
+    '<div class="offer-opening">' +
+    '<span class="offer-opening-title">Opening prices, first 3 customers only</span>' +
+    '<ul>' +
+    '<li><span>Multi-vitamin microneedling</span><b>£35</b></li>' +
+    '<li><span>Korean glass facial 9-in-1</span><b>£35</b></li>' +
+    '</ul></div>' +
     '<div class="offer-ctas">' +
     '<a class="btn btn-light" data-cta="offer-whatsapp" href="' + WHATSAPP + '" target="_blank" rel="noopener">Claim on WhatsApp</a>' +
     '<a class="btn btn-outline-light" data-cta="offer-book" href="' + BOOK + '">Book now</a>' +

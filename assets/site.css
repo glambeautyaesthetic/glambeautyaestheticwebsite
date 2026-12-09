@@ -1051,8 +1051,10 @@ dialog.offer[open]{animation:offer-in .45s var(--ease)}
 .btn-outline-light:hover{border-color:var(--porcelain);background:rgba(247,240,238,.08)}
 .offer-terms{font-size:12px;line-height:1.5;color:rgba(247,240,238,.85);margin:16px 0 0}
 @media (prefers-reduced-motion:reduce){dialog.offer[open]{animation:none}}
-/* Opening price for the first 3 customers */
-.svc-offer{grid-column:1/-1;margin:6px 0 0;font-size:13px;line-height:1.4;color:var(--mauve)}
-.svc-offer b{font-weight:700}
-.fm-item-offer{display:block;margin-top:3px;font-size:12px;line-height:1.35;color:var(--mauve);font-weight:600}
-.fm-item-offer b{font-weight:700}
+/* Opening prices inside the December offer pop-up */
+.offer-opening{margin:0 0 20px;padding:14px 16px 12px;border-top:1px solid rgba(235,203,159,.35);border-bottom:1px solid rgba(235,203,159,.35)}
+.offer-opening-title{display:block;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--band-gold);margin-bottom:8px}
+.offer-opening ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.offer-opening li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;text-align:left}
+.offer-opening b{font-family:var(--display);font-weight:400;font-size:1.35rem;color:var(--band-gold);white-space:nowrap}
+@media (max-height:700px){dialog.offer{padding:28px 22px 20px}.offer h2{margin-bottom:10px}.offer-code{margin-bottom:14px}.offer-opening{margin-bottom:14px}}
