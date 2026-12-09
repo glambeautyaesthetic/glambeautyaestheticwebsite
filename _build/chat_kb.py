@@ -246,7 +246,7 @@ def build_kb(b, services, home_html):
         E.append({
             "id": "svc-" + sid, "t": name,
             "k": kw((name, 2.5), (SVC_WORDS.get(sid, ""), 2), (plain(s["desc"]), 0.6), ("price", 0.8)),
-            "a": [f"{name} is {plain(s['price_text'])} and takes about {s['dur']}.", plain(s["desc"])],
+            "a": [f"{name} is {plain(s['price_text'])} and takes about {s['dur']}." + (f" {plain(s['offer'])[0].upper() + plain(s['offer'])[1:]}." if s.get("offer") else ""), plain(s["desc"])],
             "links": links,
         })
 
@@ -333,7 +333,7 @@ def build_kb(b, services, home_html):
          ["That's our aim with every treatment: to enhance your natural beauty, not change it. The amount and placement are planned around your features, so you look refreshed rather than \"done\"."],
          [book], 1.0),
         ("facial", "Facials and skin treatments", "facial glow skin",
-         ["Our Korean glass facial (£50) is a multi-step hydrating facial for smooth, dewy \"glass skin\". For more targeted results, popular choices are dermaplaning (£59) for an instant glow, multi-vitamin microneedling (£120) for texture, and skin boosters such as polynucleotides (£125)."],
+         ["Our Korean glass facial (£50) is a 9-in-1, multi-step hydrating facial for smooth, dewy \"glass skin\". For more targeted results, popular choices are dermaplaning (£59) for an instant glow, multi-vitamin microneedling (£120) for texture, and skin boosters such as polynucleotides (£125). The Korean glass facial and multi-vitamin microneedling have an opening price of £35 each for the first 3 customers."],
          [["Microneedling & peels", "/microneedling-london/", "page"], ["Skin boosters", "/skin-boosters-london/", "page"], book], 1.0),
         ("notoffered", "Not on our menu",
          "laser tattoo tatoo teeth tooth whitening nail manicure pedicure gel acrylic lash eyelash extension wax waxing threading massage tan spray piercing haircut barber ipl hifu coolsculpting",

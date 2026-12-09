@@ -102,7 +102,7 @@ def page(b, services):
 <p>Glam Beauty Aesthetics is a beauty salon and aesthetics clinic at 528 High Road Leytonstone. Whether you'd like a glowing facial before a night out, flawless makeup for an event or your full bridal look, you'll be looked after in a calm, private space by a practitioner with more than 20 years' experience in the beauty industry.</p>
 <h2>Salon treatments</h2>
 <ul>
-<li><span><strong>Facials and skin:</strong> Korean glass facial (£50), dermaplaning (£59), multi-vitamin microneedling (£120) and the Cosmelan peel (£553).</span></li>
+<li><span><strong>Facials and skin:</strong> Korean glass facial (£50), dermaplaning (£59), multi-vitamin microneedling (£120) and the Cosmelan peel (£553). Opening price: the Korean glass facial and multi-vitamin microneedling are £35 each for the first 3 customers.</span></li>
 <li><span><strong>Makeup and hair:</strong> glam makeup (£59), hair and makeup (£98) and bridal hair and makeup (from £228).</span></li>
 <li><span><strong>Lips:</strong> lip booster with pink blush (£125) for hydration and a soft natural tint.</span></li>
 <li><span><strong>Wellness:</strong> vitamin B12 injections (£20) and glutathione injections (£49).</span></li>

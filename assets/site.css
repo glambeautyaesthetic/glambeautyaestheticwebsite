@@ -1051,3 +1051,8 @@ dialog.offer[open]{animation:offer-in .45s var(--ease)}
 .btn-outline-light:hover{border-color:var(--porcelain);background:rgba(247,240,238,.08)}
 .offer-terms{font-size:12px;line-height:1.5;color:rgba(247,240,238,.85);margin:16px 0 0}
 @media (prefers-reduced-motion:reduce){dialog.offer[open]{animation:none}}
+/* Opening price for the first 3 customers */
+.svc-offer{grid-column:1/-1;margin:6px 0 0;font-size:13px;line-height:1.4;color:var(--mauve)}
+.svc-offer b{font-weight:700}
+.fm-item-offer{display:block;margin-top:3px;font-size:12px;line-height:1.35;color:var(--mauve);font-weight:600}
+.fm-item-offer b{font-weight:700}

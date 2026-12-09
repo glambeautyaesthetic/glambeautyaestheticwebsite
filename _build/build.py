@@ -26,7 +26,7 @@ TIKTOK = "https://www.tiktok.com/@glam_beauty__aesthetics"
 ADDRESS_LINES = ["528 High Road Leytonstone", "London E11 3EE"]
 STREET, POSTCODE = "528 High Road Leytonstone", "E11 3EE"
 MAPS = "https://www.google.com/maps/search/?api=1&query=528+High+Road+Leytonstone+London+E11+3EE"
-ASSET_V = "49"
+ASSET_V = "50"
 # Vercel Web Analytics (turn on in the Vercel dashboard: Project > Analytics > Enable)
 VERCEL_ANALYTICS = '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>\n<script defer src="/_vercel/insights/script.js"></script>\n'
 # Google Ads: consent script (in <head>, loads Google's tag after Accept) and WhatsApp click conversion (before </body>).
@@ -357,13 +357,13 @@ TREATMENTS = [
     "services": ["kgf", "mv", "hg", "derm", "cos"],
     "body": """
 <h2>Multi-vitamin microneedling</h2>
-<p>Microneedling (£120) creates tiny channels in the skin using a pen with ultra-fine points. This prompts the skin to repair itself and produce fresh collagen, and helps a vitamin serum absorb more deeply. It helps with dull skin, uneven texture, open pores and mild scarring.</p>
+<p>Microneedling (£120, or an opening price £35 for the first 3 customers) creates tiny channels in the skin using a pen with ultra-fine points. This prompts the skin to repair itself and produce fresh collagen, and helps a vitamin serum absorb more deeply. It helps with dull skin, uneven texture, open pores and mild scarring.</p>
 <h2>Hair growth therapy</h2>
 <p>For thinning hair, scalp injections are combined with microneedling (£125) to stimulate the hair follicles. It is usually done as a course, and results build gradually across several months.</p>
 <h2>Dermaplaning</h2>
 <p>Dermaplaning (£59) is a gentle exfoliation with a sterile blade that removes dead skin and fine facial hair. Skin looks brighter straight away, make-up goes on more smoothly, and there's no downtime.</p>
 <h2>Korean glass facial</h2>
-<p>The Korean glass facial (£50) is a multi-step hydrating facial inspired by Korean skincare. It cleanses, gently exfoliates and deeply hydrates the skin for a smooth, dewy, light-reflecting “glass skin” finish. There's no downtime, so it's a lovely treat before an event.</p>
+<p>The Korean glass facial (£50, or an opening price £35 for the first 3 customers) is a 9-in-1, multi-step hydrating facial inspired by Korean skincare. It cleanses, gently exfoliates and deeply hydrates the skin for a smooth, dewy, light-reflecting “glass skin” finish. There's no downtime, so it's a lovely treat before an event.</p>
 <h2>Cosmelan peel</h2>
 <p>Cosmelan (£553, aftercare products included) is a professional depigmentation peel for stubborn melasma, sun spots and uneven tone. The mask is applied in clinic and removed at home several hours later, followed by a home-care routine. Expect redness and peeling for several days. Results develop during the following weeks.</p>
 <h2>Aftercare</h2>
@@ -426,6 +426,8 @@ def read_services():
             "id": sid, "name": grab("svc-name"), "price_text": price_text,
             "price": re.sub(r"[^0-9.]", "", price_text),
             "desc": grab("svc-desc"), "dur": grab("svc-dur"),
+            # the offer line can contain <b>, so read up to its closing </p>
+            "offer": (re.search(r'class="svc-offer"[^>]*>(.*?)</p>', row, re.S) or [None, ""])[1].strip(),
         }
     return out
 
@@ -778,7 +780,7 @@ def page(t, services):
     for sid in t["services"]:
         s = services[sid]
         rows.append(f"""          <li class="fm-item">
-            <div class="fm-item-name">{s['name']}<span class="fm-item-dur">{s['dur']}</span></div>
+            <div class="fm-item-name">{s['name']}<span class="fm-item-dur">{s['dur']}</span>{'<span class="fm-item-offer">' + s['offer'] + '</span>' if s.get('offer') else ''}</div>
             <span class="fm-item-price">{s['price_text']}</span>
             <a class="btn btn-primary js-book" data-cta="{slug}-{sid}" href="{BOOK}" aria-label="Book {s['name']}">Book</a>
           </li>""")

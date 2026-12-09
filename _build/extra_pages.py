@@ -88,7 +88,7 @@ def price_rows(b, services, ids, slug):
     for sid in ids:
         s = services[sid]
         rows.append(f"""          <li class="fm-item">
-            <div class="fm-item-name">{s['name']}<span class="fm-item-dur">{s['dur']}</span></div>
+            <div class="fm-item-name">{s['name']}<span class="fm-item-dur">{s['dur']}</span>{'<span class="fm-item-offer">' + s['offer'] + '</span>' if s.get('offer') else ''}</div>
             <span class="fm-item-price">{s['price_text']}</span>
             <a class="btn btn-primary js-book" data-cta="{slug}-{sid}" href="{b.BOOK}" aria-label="Book {s['name']}">Book</a>
           </li>""")
