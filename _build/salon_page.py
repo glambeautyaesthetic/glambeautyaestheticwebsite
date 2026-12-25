@@ -31,9 +31,8 @@ FAQS = [
 ] + x.AREA_SHARED_FAQS
 
 PHOTOS = [
-    ("treatment-room", 1600, "Treatment room at Glam Beauty Aesthetics beauty salon", "Treatment room"),
+    ("glam-treatment-room", 1600, "Treatment room at Glam Beauty Aesthetics beauty salon in Leytonstone", "Treatment room"),
     ("hair-makeup-suite", 1318, "Hair and makeup suite at Glam Beauty Aesthetics", "Hair &amp; makeup suite"),
-    ("treatment-room-wide", 1345, "Private treatment room at Glam Beauty Aesthetics", "Private treatment room"),
 ]
 
 
@@ -41,7 +40,7 @@ def photos():
     out = []
     for name, w, alt, cap in PHOTOS:
         out.append(f"""      <figure class="salon-ph">
-        <picture><source type="image/webp" srcset="/images/clinic/{name}-800.webp 800w, /images/clinic/{name}-1600.webp {w}w" sizes="(max-width: 860px) 100vw, 33vw"><img src="/images/clinic/{name}-1600.jpg" width="800" height="1000" alt="{alt}" loading="lazy" decoding="async"></picture>
+        <picture><source type="image/webp" srcset="/images/clinic/{name}-800.webp 800w, /images/clinic/{name}-1600.webp {w}w" sizes="(max-width: 860px) 150vw, 70vw"><img src="/images/clinic/{name}-1600.jpg" width="800" height="1000" alt="{alt}" loading="lazy" decoding="async"></picture>
         <figcaption>{cap}</figcaption>
       </figure>""")
     return "\n".join(out)

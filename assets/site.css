@@ -421,6 +421,7 @@ dialog.lightbox p{color:var(--porcelain);text-align:center;margin:12px 0 0;font-
 .spot::after{box-shadow:0 8px 12px rgba(42,22,34,.28)}
 
 /* About photo: window parallax */
+.about-img .ph img{object-position:0 50%}
 .about-img .ph{overflow:hidden;border-radius:var(--radius)}
 .about-img .ph img{transform:scale(1.14) translate3d(0,calc(var(--p) * -34px),0)}
 
@@ -999,11 +1000,12 @@ a.rv-tag:hover{background:rgba(63,77,57,.07)}
 .footer .footer-areas a{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:860px){.guide-grid .t-card{order:0}}
 /* Beauty salon page photos */
-.salon-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.salon-photos{display:grid;grid-template-columns:minmax(0,17fr) minmax(0,8fr);gap:18px}
 .salon-ph{margin:0}
 .salon-ph img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius)}
 .salon-ph figcaption{font-size:13px;color:var(--muted);margin-top:10px}
-@media (max-width:860px){.salon-photos{grid-template-columns:1fr 1fr}.salon-ph:first-child{grid-column:1/-1}.salon-ph:first-child img{aspect-ratio:16/10}}
+.salon-ph:first-child img{aspect-ratio:17/10;object-position:13% 50%}
+@media (max-width:860px){.salon-photos{grid-template-columns:minmax(0,1fr)}.salon-ph:first-child img{aspect-ratio:3/2}}
 /* Cookie consent banner */
 .consent{position:fixed;right:106px;bottom:24px;z-index:95;width:min(440px,calc(100vw - 130px));max-height:calc(100dvh - 120px);overflow:auto;padding:20px 22px;background:var(--porcelain);color:var(--plum);border:1px solid var(--line-strong);border-radius:var(--radius);box-shadow:0 24px 60px -20px rgba(42,22,34,.45)}
 .consent[hidden]{display:none}
