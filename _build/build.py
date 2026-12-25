@@ -26,7 +26,7 @@ TIKTOK = "https://www.tiktok.com/@glam_beauty__aesthetics"
 ADDRESS_LINES = ["528 High Road Leytonstone", "London E11 3EE"]
 STREET, POSTCODE = "528 High Road Leytonstone", "E11 3EE"
 MAPS = "https://www.google.com/maps/search/?api=1&query=528+High+Road+Leytonstone+London+E11+3EE"
-ASSET_V = "51"
+ASSET_V = "52"
 # Vercel Web Analytics (turn on in the Vercel dashboard: Project > Analytics > Enable)
 VERCEL_ANALYTICS = '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>\n<script defer src="/_vercel/insights/script.js"></script>\n'
 # Google Ads: consent script (in <head>, loads Google's tag after Accept) and WhatsApp click conversion (before </body>).
